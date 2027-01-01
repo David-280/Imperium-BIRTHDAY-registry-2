@@ -1,0 +1,540 @@
+:root{--forest:#06452d;--deep:#032f20;--green:#13865b;--mint:#eaf6f1;--gold:#d8b64f;--gold2:#f0d987;--ink:#18271f;--muted:#7b8980;--line:#e7ece8;--paper:#fff}
+*{box-sizing:border-box}html{min-height:100%;background:#f2f6f2}body{margin:0;min-height:100vh;padding:34px 22px;display:grid;place-items:center;background:radial-gradient(ellipse at 6% 12%,#dff3e9 0,transparent 32%),radial-gradient(ellipse at 94% 88%,#f7efcf 0,transparent 30%),#f1f5f1;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}.ambient{position:fixed;pointer-events:none;border:1px solid rgba(17,116,77,.13);border-radius:50%}.ambient-a{width:300px;height:300px;top:-190px;right:8%}.ambient-b{width:210px;height:210px;bottom:-145px;left:6%;border-color:rgba(216,182,79,.22)}
+.app{position:relative;z-index:1;width:min(1120px,100%);min-height:690px;display:grid;grid-template-columns:34% 66%;background:var(--paper);border-radius:23px;overflow:hidden;border:1px solid #fff;box-shadow:0 28px 80px rgba(14,57,36,.12),0 5px 18px rgba(14,57,36,.04)}
+.rail{position:relative;isolation:isolate;overflow:hidden;padding:38px 36px 30px;background:linear-gradient(160deg,#f0faf6 0%,#e8f5ef 55%,#e4f1e9 100%);display:flex;flex-direction:column}.brand,.mobile-brand{display:flex;align-items:center;gap:12px;position:relative;z-index:2}.brand b,.mobile-brand b{display:block;font:800 12px Manrope,sans-serif;letter-spacing:1.8px;color:var(--forest)}.brand small,.mobile-brand small{display:block;margin-top:4px;font-size:9px;letter-spacing:1.8px;color:#80978a}.crest{width:43px;height:43px;border:1px solid #b99a3d;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--forest);font:600 25px "Playfair Display",serif;background:rgba(255,255,255,.55)}.crest span{position:absolute;right:4px;top:2px;font:10px sans-serif;color:#b28c2f}.rail-intro{position:relative;z-index:2;margin-top:78px;max-width:290px}.kicker,.section-tag{font:700 9px Manrope,sans-serif;letter-spacing:2.4px;color:#a8872e}.rail h1{font:600 clamp(34px,3.3vw,43px)/1.12 "Playfair Display",serif;letter-spacing:-1px;margin:17px 0;color:#153b2a}.rail h1 em{font-style:normal;color:#b28e36}.rail-intro p{font-size:12px;line-height:1.9;color:#667b6d;max-width:265px}.stepper{position:relative;z-index:2;margin-top:auto;margin-bottom:42px;display:grid;gap:25px}.step{display:flex;align-items:center;gap:13px;color:#9aa99f;transition:.25s}.step-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d2dfd6;border-radius:50%;font:700 10px Manrope;color:#93a39a;background:rgba(255,255,255,.48)}.step b{display:block;font-size:11px;font-weight:700}.step small{display:block;margin-top:4px;font-size:9px;color:#9aa99f}.step.active{color:#254a36}.step.active .step-icon,.step.done .step-icon{background:var(--forest);border-color:var(--forest);color:var(--gold2);box-shadow:0 5px 12px #06452d22}.step.done .step-icon{font-size:0}.step.done .step-icon:after{content:"✓";font-size:13px}.rail-bottom{position:relative;z-index:2;display:flex;align-items:center;gap:9px;font:700 8px Manrope;letter-spacing:1.4px;color:#82968a}.rail-bottom b{margin-left:auto;font:600 28px "Playfair Display",serif;color:#c3a448}.gold-line{width:22px;height:2px;background:var(--gold)}.rail-orbit{position:absolute;z-index:0;border:1px solid rgba(181,151,65,.14);border-radius:50%;pointer-events:none}.orbit-one{width:360px;height:360px;right:-260px;top:190px}.orbit-two{width:280px;height:280px;right:-220px;top:230px;border-color:rgba(15,111,72,.12)}
+.workspace{padding:38px 58px 25px;display:flex;flex-direction:column;min-width:0}.topbar{display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin-bottom:20px}.secure{font:700 8px Manrope;letter-spacing:1.5px;color:#8c9a90}.secure i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#1a9a69;margin-right:7px;box-shadow:0 0 0 3px #e7f5ed}.counter{margin-left:auto;font:700 10px Manrope;color:var(--forest)}.counter-slash{color:#c4cfc7;margin:0 5px}.mobile-brand{display:none}.progress{height:3px;border-radius:4px;background:#eef2ee;overflow:hidden;margin-bottom:47px}.progress span{display:block;width:33.333%;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .35s ease}
+.form-step{display:none;animation:enter .35s ease}.form-step.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}h2{font:600 31px/1.2 "Playfair Display",serif;letter-spacing:-.5px;color:#1c3024;margin:12px 0 9px}.lead{font-size:12px;color:#849087;line-height:1.7;margin:0 0 38px}.field-block{max-width:560px}.field-block label{display:block;font:700 11px Manrope;color:#33463a;margin-bottom:10px}.field-block label em{font-style:normal;color:#b58d2e}.field-block input{width:100%;height:54px;padding:0 16px;border:1px solid #dce5de;border-radius:8px;background:#fff;color:#26372c;font:500 13px "DM Sans";outline:none;transition:.2s}.field-block input:focus{border-color:#27966a;box-shadow:0 0 0 4px rgba(19,134,91,.09)}.field-block input::placeholder{color:#aeb8b0}.field-meta{display:flex;justify-content:space-between;gap:12px;margin-top:9px;color:#98a49b;font-size:9px}.field-meta span:last-child{font:700 8px Manrope;letter-spacing:1px;color:#b09a5c}.info-strip{display:flex;gap:13px;align-items:flex-start;max-width:560px;margin-top:35px;padding:15px 16px;background:#f5f9f5;border:1px solid #e9f0e9;border-radius:8px}.info-symbol{color:#bd9b43;font-size:19px;line-height:1}.info-strip p{font-size:10px;line-height:1.7;color:#78867c;margin:0}.actions{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:48px}.quiet-note{font-size:9px;color:#9aa59d}.btn{min-height:47px;border-radius:7px;padding:0 20px;font:700 10px Manrope;cursor:pointer;transition:.2s}.btn.primary{border:1px solid var(--forest);background:linear-gradient(115deg,#075236,#16875d);color:#fff;box-shadow:0 7px 17px rgba(5,83,52,.16);letter-spacing:.3px}.btn.primary span{font-size:17px;color:var(--gold2);margin-left:15px;vertical-align:-2px}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 11px 22px rgba(5,83,52,.2)}.btn.back{border:1px solid #e1e8e2;background:#fff;color:#7c8a80}.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.birthday-card{display:flex;align-items:center;gap:15px;max-width:560px;padding:18px;border:1px solid #e8eee8;border-radius:10px;background:linear-gradient(105deg,#f7faf6,#fff);margin-top:28px}.calendar-icon{width:43px;height:43px;display:grid;place-items:center;background:#edf6ef;color:#b18f38;border-radius:9px;font-size:23px}.birthday-card small{display:block;font:700 8px Manrope;letter-spacing:1.3px;color:#a68c4c;margin-bottom:6px}.birthday-card b{display:block;font:700 13px Manrope;color:#284332}.birthday-card p{font-size:10px;color:#8b978e;margin:4px 0 0}.mini-spark{margin-left:auto;color:#c6a548;font-size:17px}
+.review{max-width:560px;border:1px solid #e7eee8;border-radius:10px;padding:4px 17px;background:#fbfcfa;margin-bottom:18px}.review-item{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #edf1ed}.review-item:last-child{border:0}.review-item span{font:700 8px Manrope;letter-spacing:1.1px;color:#97a39a}.review-item b{font:700 11px Manrope;color:#263e2e;text-align:right}.upload-box{max-width:560px;display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px dashed #cddbd0;border-radius:10px;background:#fbfdfb;margin-bottom:17px}.upload-icon{width:38px;height:38px;flex:none;border-radius:8px;display:grid;place-items:center;background:#edf5ef;color:#b3923e;font-size:22px}.upload-copy{min-width:0;flex:1}.upload-copy>b{font:700 11px Manrope;color:#33473a}.upload-copy>b small{font:700 8px Manrope;letter-spacing:1px;color:#b29445;margin-left:7px}.upload-copy p{font-size:9px;color:#89968d;margin:5px 0 10px}.upload-button{display:inline-flex;padding:8px 12px;border:1px solid #dce7de;border-radius:6px;color:#397553;font:700 9px Manrope;cursor:pointer}.upload-button.disabled{opacity:.45;cursor:not-allowed}.upload-copy input{position:absolute;width:1px;height:1px;opacity:0}.photo-preview{display:none;align-items:center;gap:8px;margin-top:10px;font-size:9px;color:#718077}.photo-preview img{width:39px;height:39px;object-fit:cover;border-radius:6px}.consent{display:flex;gap:9px;align-items:flex-start;max-width:560px;font-size:9px;line-height:1.65;color:#738077}.consent input{margin:2px 0 0;accent-color:var(--forest)}.workspace-footer{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:34px;color:#a5afa7;font:700 7px Manrope;letter-spacing:1.2px}.workspace-footer b{color:#c3a449;margin-left:4px}
+.loading{display:none;position:fixed;inset:0;z-index:9;place-items:center;padding:20px;background:#042d1f99;backdrop-filter:blur(5px)}.loading.show{display:grid}.loader{width:min(340px,100%);padding:32px;text-align:center;background:#fff;border-radius:15px;box-shadow:0 25px 70px #001b1080}.loader b{display:block;margin-top:17px;font:600 17px "Playfair Display";color:var(--forest)}.loader p{font-size:10px;color:#89958c}.spinner{width:34px;height:34px;margin:auto;border:3px solid #e8eee8;border-top-color:var(--gold);border-right-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){body{padding:15px 10px}.app{grid-template-columns:1fr;max-width:590px;min-height:0;border-radius:17px}.rail{display:none}.workspace{padding:23px 25px 20px}.mobile-brand{display:flex;margin-right:auto}.topbar{justify-content:space-between;flex-wrap:wrap;gap:10px}.secure{font-size:7px}.progress{margin-bottom:34px}.workspace-footer{padding-top:36px}}
+@media(max-width:480px){.workspace{padding:19px 17px}.topbar{align-items:center}.mobile-brand b{font-size:10px}.mobile-brand small{font-size:8px}.secure{display:none}h2{font-size:27px}.lead{margin-bottom:30px}.actions{margin-top:36px}.quiet-note{max-width:145px;line-height:1.5}.workspace-footer{font-size:6px;letter-spacing:.7px}.review-item b{max-width:58%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Left rail: birthday cake background with opaque green overlay */
+
+
+.rail {
+  background: #06452F;
+}
+
+
+
+.crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.crest.mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Gold typography throughout the green Imperium section */
+.rail .brand b,
+.rail .brand small,
+.rail .rail-intro .kicker,
+.rail .rail-intro h1,
+.rail .rail-intro h1 em,
+.rail .rail-intro p,
+.rail .step,
+.rail .step b,
+.rail .step small,
+.rail .rail-bottom,
+.rail .rail-bottom b {
+  color: #E8C75A;
+}
+
+/* Gold step numbers and borders */
+.rail .step-icon {
+  color: #E8C75A;
+  border-color: rgba(232, 199, 90, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Active and completed steps */
+.rail .step.active,
+.rail .step.done {
+  color: #FFE8A0;
+}
+
+.rail .step.active .step-icon,
+.rail .step.done .step-icon {
+  background: #E8C75A;
+  border-color: #E8C75A;
+  color: #06452F;
+}
+
+/* Keep the decorative accents gold */
+.rail .gold-line {
+  background: #E8C75A;
+}
+
+.rail .rail-orbit {
+  border-color: rgba(232, 199, 90, 0.2);
+}
+
+/* Smaller text: white on the green background */
+.rail .brand small,
+.rail .rail-intro p,
+.rail .step small,
+.rail .rail-bottom {
+  color: #FFFFFF;
+}
+
+/* Keep the main headings and accents gold */
+.rail .brand b,
+.rail .rail-intro .kicker,
+.rail .rail-intro h1,
+.rail .rail-intro h1 em,
+.rail .step b,
+.rail .rail-bottom b {
+  color: #E8C75A;
+}
+
+/* Imperium typography */
+body,
+input,
+button,
+textarea,
+select {
+  font-family: 'Poppins', sans-serif;
+}
+
+h1,
+h2,
+.brand b,
+.mobile-brand b,
+.kicker,
+.section-tag,
+.step b,
+.step small,
+.field-block label,
+.field-meta span:last-child,
+.btn,
+.secure,
+.counter,
+.review-item span,
+.review-item b,
+.workspace-footer {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Consistent Lucide icon sizing */
+.info-symbol svg,
+.calendar-icon svg,
+.mini-spark svg,
+.btn svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+  vertical-align: middle;
+}
+
+.calendar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mini-spark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+/* =========================================
+   IMPERIUM LEFT RAIL TYPOGRAPHY
+========================================= */
+
+.rail .brand b,
+.rail .rail-intro h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.rail .brand small,
+.rail .rail-intro .kicker,
+.rail .rail-intro p,
+.rail .step b,
+.rail .step small,
+.rail .step-icon,
+.rail .rail-bottom {
+  font-family: 'Poppins', sans-serif;
+}
+
+.rail .brand b {
+  letter-spacing: 1.5px;
+  font-size: 15px;
+}
+
+.rail .brand small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.rail .rail-intro h1 {
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.rail .rail-intro h1 em {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+.rail .rail-intro p {
+  font-size: 13px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+.rail .step b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rail .step small {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* =========================================
+   IMPERIUM CUSTOM BIRTHDAY CALENDAR
+========================================= */
+
+.custom-date-field {
+  position: relative;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  z-index: 5;
+}
+
+.date-source {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.date-trigger {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #dce5dd;
+  border-radius: 15px;
+  background: #fff;
+  color: #183c2d;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.date-trigger:hover,
+.date-trigger[aria-expanded="true"] {
+  border-color: #075236;
+  box-shadow: 0 0 0 4px rgba(7, 82, 54, .07);
+}
+
+.date-trigger-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #075236;
+  color: #e8c75a;
+}
+
+.date-trigger-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.date-trigger-text {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #193d2e;
+}
+
+.date-trigger-text.placeholder {
+  color: #89958d;
+  font-weight: 400;
+}
+
+.date-chevron {
+  width: 17px;
+  height: 17px;
+  color: #6f8076;
+  transition: transform .2s ease;
+}
+
+.date-trigger[aria-expanded="true"] .date-chevron {
+  transform: rotate(180deg);
+}
+
+/* Calendar popup */
+
+.custom-calendar {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(100%, 360px);
+  padding: 20px;
+  border: 1px solid #e0e7df;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 22px 60px rgba(13, 48, 32, .17);
+  z-index: 30;
+  animation: calendarEnter .18s ease-out;
+}
+
+.custom-calendar[hidden] {
+  display: none;
+}
+
+@keyframes calendarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px;
+  margin: -20px -20px 18px;
+  border-radius: 19px 19px 0 0;
+  background: #075236;
+  color: #fff;
+}
+
+.calendar-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #e8c75a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.calendar-top h3 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+}
+
+.calendar-navigation {
+  display: flex;
+  gap: 6px;
+}
+
+.calendar-navigation button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .08);
+  color: #e8c75a;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.calendar-navigation button:hover {
+  background: rgba(255, 255, 255, .18);
+}
+
+.calendar-navigation svg {
+  width: 17px;
+  height: 17px;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  padding: 6px 0;
+  color: #89958d;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #254333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.calendar-day:hover:not(:disabled) {
+  border-color: #d7e4d9;
+  background: #edf4ed;
+}
+
+.calendar-day.outside {
+  color: #c3cbc4;
+}
+
+.calendar-day.today {
+  border-color: #075236;
+  font-weight: 700;
+}
+
+.calendar-day.selected {
+  border-color: #075236;
+  background: #075236;
+  color: #e8c75a;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(7, 82, 54, .18);
+}
+
+.calendar-day:focus-visible,
+.calendar-navigation button:focus-visible,
+.calendar-bottom button:focus-visible {
+  outline: 2px solid #c59b2c;
+  outline-offset: 2px;
+}
+
+.calendar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #e8ede7;
+}
+
+.calendar-bottom span {
+  color: #78867b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.calendar-bottom button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #f5edcf;
+  color: #075236;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-bottom button:hover {
+  background: #e8c75a;
+}
+
+@media (max-width: 480px) {
+  .custom-calendar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .calendar-top {
+    margin: -16px -16px 16px;
+    padding: 16px;
+  }
+
+  .calendar-day {
+    border-radius: 8px;
+    font-size: 11px;
+  }
+}
+
+/* FIX: CALENDAR CLIPPING AND VIEWPORT POSITIONING */
+
+.custom-date-field {
+  position: relative;
+  overflow: visible !important;
+}
+
+.custom-calendar {
+  position: fixed !important;
+  top: 12px;
+  left: 12px;
+  right: auto;
+  bottom: auto;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 99999;
+  box-sizing: border-box;
+}
+
+.custom-calendar[hidden] {
+  display: none !important;
+}
+
+.calendar-top {
+  position: sticky;
+  top: -1px;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .custom-calendar {
+    width: calc(100vw - 24px);
+    padding: 16px;
+  }
+
+  .calendar-top {
+    margin: -16px -16px 16px;
+    padding: 16px;
+  }
+}
